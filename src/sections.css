@@ -1,0 +1,165 @@
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1450px);
+  margin-inline: auto;
+}
+:root {
+  --section-pad: clamp(88px, 9.25vw, 174px);
+  --copy-size: clamp(17px, 1.32vw, 23px);
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'wdth' 96,
+    'opsz' 60;
+  font-weight: 770;
+  font-size: clamp(60px, 6.6vw, 125px);
+  line-height: 0.975;
+  letter-spacing: -0.025em;
+  word-spacing: 0.045em;
+  text-wrap: balance;
+}
+.section-heading > span {
+  color: var(--color-red);
+}
+.eyebrow {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  font: 780 clamp(0.78rem, 0.98vw, 1rem)/1.3 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.eyebrow svg {
+  width: 1.8em;
+  color: var(--color-red);
+}
+
+/* Phrasebook */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.dialog {
+  width: min(435px, 100% - 32px);
+  max-height: 91svh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: none;
+  border-radius: 24px;
+}
+.dialog::backdrop {
+  background-color: rgb(18 16 60 / 0.61);
+}
+.dialog-inner {
+  padding: clamp(20px, 4vh, 40px) clamp(20px, 6vw, 42px);
+}
+.dialog-inner img {
+  margin: 0 auto 1.1em;
+  width: clamp(70px, 12svh, 125px);
+  height: clamp(70px, 11svh, 115px);
+  object-fit: contain;
+}
+.phrase-card h3 {
+  margin-top: 0.15em;
+  font: 740 2.45rem/1 var(--font-display);
+  letter-spacing: -0.035em;
+  font-variation-settings:
+    'wdth' 96,
+    'opsz' 60;
+}
+.phrases {
+  margin-block: 1.35rem;
+}
+.phrases div {
+  border-block-start: 1px dashed #201e5666;
+  padding: 0.8rem 0;
+}
+.phrases div:last-child {
+  border-block-end: 1px dashed #201e5666;
+}
+.phrases p {
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  color: #a33222;
+  letter-spacing: 0.1em;
+  font-weight: 750;
+}
+.phrases q {
+  display: block;
+  margin-top: 0.18em;
+  font-size: 1.15rem;
+  letter-spacing: -0.012em;
+  font-weight: 590;
+}
+.circle {
+  border: 1.5px solid currentColor;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 100%;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.circle:hover {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+.close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+@media (max-height: 720px) {
+  .phrase-card .dialog-inner {
+    padding: 16px 20px;
+  }
+  .phrase-card img {
+    width: 58px;
+    height: 52px;
+    margin-bottom: 8px;
+  }
+  .phrase-card h3 {
+    font-size: 1.9rem;
+  }
+  .phrases {
+    margin-block: 0.9rem;
+  }
+  .phrases div {
+    padding-block: 0.56rem;
+  }
+  .phrases q {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+}
+@media (max-height: 480px) {
+  .phrase-card img,
+  .phrase-card .eyebrow {
+    display: none;
+  }
+  .phrase-card h3 {
+    margin: 0.3rem 40px 0;
+    font-size: 1.5rem;
+  }
+  .phrases {
+    margin-block: 0.8rem 0.4rem;
+  }
+  .phrases div {
+    padding-block: 0.3rem;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-pad: clamp(65px, 16vw, 90px);
+  }
+  .section-heading {
+    font-size: clamp(43px, 12.5vw, 72px);
+  }
+}

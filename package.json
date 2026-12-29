@@ -1,0 +1,35 @@
+{
+  "name": "kandake-cafe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "demo": "node scripts/demo.mjs",
+    "test": "npm run build && node tests/smoke.mjs",
+    "test:journey": "npm run build && node tests/journey.mjs",
+    "test:demo": "npm run demo && node tests/standalone.mjs",
+    "format": "prettier --write src scripts tests index.html vite.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/shantell-sans": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

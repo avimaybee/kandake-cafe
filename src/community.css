@@ -1,0 +1,63 @@
+.ink-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58em;
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  min-height: 44px;
+  font-weight: 670;
+  letter-spacing: -0.015em;
+}
+.ink-link span {
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-underline-offset: 0.29em;
+  text-decoration-thickness: 2px;
+}
+.ink-link svg {
+  flex: none;
+  transition: transform 0.25s;
+}
+.ink-link:hover svg:last-child {
+  transform: translate(2px, -3px);
+}
+.invitation {
+  width: min(590px, 100% - 30px);
+}
+.invitation .dialog-inner {
+  padding: clamp(21px, 5vw, 32px);
+}
+.invitation h3 {
+  font: 700 clamp(1.6rem, 5vw, 2.1rem)/1 var(--font-display);
+  letter-spacing: -0.04em;
+  margin-right: 48px;
+  text-wrap: balance;
+}
+.invitation canvas {
+  width: 100%;
+  height: auto;
+  margin: 1.6rem auto 1.1rem;
+  border: 1px solid #201e562c;
+  box-shadow: 1px 2px 9px #201e5615;
+}
+.invitation input {
+  width: 100%;
+  background-color: #fffdf4;
+  font-size: 1rem;
+  border: 1px solid #201e5699;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin: 0.55rem 0 1.1rem;
+}
+.invitation input::placeholder {
+  color: #666078;
+}
+.invitation .button {
+  display: flex;
+  width: 100%;
+}
+.invitation .button:disabled {
+  opacity: 0.55;
+}
+.invitation [role='alert'] {
+  margin: 0 0 1rem;
+}

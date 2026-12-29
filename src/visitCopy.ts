@@ -1,0 +1,58 @@
+import { café } from './content'
+
+export const visitCopy = {
+  en: {
+    house: 'Teleki House',
+    headline: 'Come on in',
+    address: café.address,
+    city: café.city,
+    hint: 'Look for the yellow house behind the Bernády statue. Walk through the archway and you’ll find us in the courtyard.',
+    maps: 'Directions & hours',
+    invite: 'Invite a friend',
+    alt: 'Illustration of the yellow Teleki House with its central archway and the statue on the square.',
+    invitation: {
+      title: 'A coffee invitation',
+      heading: ['Coffee at', 'Kandake?'],
+      message: 'Add a note',
+      placeholder: 'How about Friday at eleven?',
+      save: 'Save postcard',
+      error: 'Couldn’t save the card. Try again or take a screenshot.',
+    },
+  },
+  ro: {
+    house: 'Casa Teleki',
+    headline: 'Hai pe la noi',
+    address: café.address,
+    city: café.city,
+    hint: 'Caută casa galbenă din spatele statuii lui Bernády. Treci pe sub boltă și ne găsești în curtea interioară.',
+    maps: 'Traseu și program',
+    invite: 'Invită un prieten',
+    alt: 'Casa Teleki, cu fațada galbenă, intrarea boltită și statuia din piață.',
+    invitation: {
+      title: 'Invitație la cafea',
+      heading: ['Bem o cafea', 'la Kandake?'],
+      message: 'Adaugă un mesaj',
+      placeholder: 'Ce zici de vineri la unsprezece?',
+      save: 'Salvează invitația',
+      error: 'Nu am putut salva invitația. Încearcă din nou sau fă o captură de ecran.',
+    },
+  },
+  hu: {
+    house: 'Teleki-ház',
+    headline: 'Várunk szeretettel',
+    address: 'Bernády György tér 3.',
+    city: 'Marosvásárhely',
+    hint: 'Keresd a sárga házat a Bernády-szobor mögött. Lépj be a boltíves kapun, és megtalálsz minket a belső udvarban.',
+    maps: 'Útvonal és nyitvatartás',
+    invite: 'Hívj meg valakit',
+    alt: 'A sárga Teleki-ház a boltíves bejárattal és a téren álló szoborral.',
+    invitation: {
+      title: 'Meghívó egy kávéra',
+      heading: ['Kávézunk a', 'Kandakéban?'],
+      message: 'Írj egy üzenetet',
+      placeholder: 'Mit szólsz péntek tizenegyhez?',
+      save: 'Meghívó mentése',
+      error: 'A mentés nem sikerült. Próbáld újra, vagy készíts képernyőképet.',
+    },
+  },
+}
