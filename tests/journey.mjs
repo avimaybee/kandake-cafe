@@ -231,6 +231,10 @@ async function journey(browser, url, touch = false) {
     await jump(page, '.courtyard', 200)
     assert.notEqual(await style('.clouds', 'transform'), clouds)
     await jump(page, '#story')
+    if (touch) {
+      const header = await page.locator('.header').boundingBox()
+      assert.ok(header.y + header.height < 0, 'Navigation should stay hidden on the first descent')
+    }
     assert.notEqual(await style('.saucer', 'transform'), cup)
     await jump(page, '#menu')
     assert.notEqual(await style('.printed', 'transform'), preview)
@@ -239,6 +243,12 @@ async function journey(browser, url, touch = false) {
     if (touch) {
       await row.tap()
       assert.equal(await page.locator('dialog[open] #phrase-title').textContent(), 'Fruit tea')
+      const note = await page.locator('.phrases q').first().textContent()
+      await swipe(page, '.phrases')
+      await page.waitForFunction(
+        (text) => document.querySelector('.phrases q')?.textContent !== text,
+        note,
+      )
       await page.locator('.close').tap()
     } else {
       await row.hover()
@@ -282,12 +292,48 @@ async function journey(browser, url, touch = false) {
       const box = await page.locator('.reviews-stage').boundingBox()
       assert.ok(Math.abs(box.y) < 1.1)
     }
+    if (touch) {
+      await swipe(page, '.speech')
+      await page.locator('.reviews-stage[data-voice="1"]').waitFor()
+      for (const selector of ['.review-prev', '.review-next']) {
+        assert.ok(
+          await page.locator(selector).evaluate((button) => {
+            const r = button.getBoundingClientRect()
+            return [-10, 0, 10].every((offset) =>
+              button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2 + offset)),
+            )
+          }),
+        )
+      }
+    }
     await jump(page, '#visit')
     assert.notEqual(await style('.envelope', 'offset-distance'), letter)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.waitForFunction(
       () => getComputedStyle(document.querySelector('.reviews-stage')).position !== 'sticky',
     )
+    if (touch) {
+      await jump(page, '#events')
+      await page.locator('.header[data-away][data-visible]').waitFor()
+      await page.locator('.mobile-trigger').tap()
+      await page.locator('.mobile-links a[href="#visit"]').tap()
+      await page.locator('.visit-actions button').tap()
+      await page.locator('#message').fill('Meet at noon?')
+      for (const [width, height] of [
+        [390, 375],
+        [844, 390],
+        [390, 844],
+      ]) {
+        await page.setViewportSize({ width, height })
+        await page.waitForFunction(
+          (h) => document.querySelector('dialog')?.hasAttribute('data-short') === h < 510,
+          height,
+        )
+        const box = await page.locator('.invitation .button').boundingBox()
+        assert.ok(box.y + box.height <= height + 1 && box.x >= 0 && box.x + box.width <= width + 1)
+      }
+      await page.locator('.close').tap()
+    }
     await jump(page, '.courtyard', 240)
     assert.equal(await style('.clouds', 'transform'), clouds)
     assert.deepEqual(issues, [])

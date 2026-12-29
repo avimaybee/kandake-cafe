@@ -35,6 +35,7 @@ export function useReturnNav(ref: RefObject<HTMLElement | null>) {
         returning = false
         distance = 0
         header.removeAttribute('data-away')
+        header.removeAttribute('data-returned')
         header.removeAttribute('data-visible')
         return
       }
@@ -49,6 +50,7 @@ export function useReturnNav(ref: RefObject<HTMLElement | null>) {
       if (distance < -36) returning = true
       if (distance > 18) returning = false
       if (header.hasAttribute('data-visible') !== returning) {
+        if (returning) header.setAttribute('data-returned', '')
         header.toggleAttribute('data-visible', returning)
       }
     }

@@ -43,6 +43,7 @@
 }
 .talk-layout {
   position: relative;
+  z-index: 2;
   display: grid;
   width: min(88%, 1440px);
   margin: auto;
@@ -324,6 +325,7 @@
     bottom: 0;
     left: 1%;
     width: 39%;
+    height: min(100%, 40vw);
     opacity: 0.86;
     transform: scale(0.76);
     transform-origin: left bottom;

@@ -34,8 +34,11 @@
     background: var(--color-cream);
     color: var(--color-ink);
     translate: 0 -135%;
-    transition: translate 0.26s cubic-bezier(0.21, 0.74, 0.24, 1);
     filter: drop-shadow(0 3px 5px #29104021);
+  }
+  /* The header must leave with the hero before it can slide back in. */
+  .header[data-away][data-returned] {
+    transition: translate 0.26s cubic-bezier(0.21, 0.74, 0.24, 1);
   }
   .header[data-away]::after {
     content: '';
