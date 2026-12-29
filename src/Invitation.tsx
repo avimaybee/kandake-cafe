@@ -162,24 +162,26 @@ export default function Invitation({ lang, onDismiss }: { lang: Language; onDism
         aria-label={`${t.heading.join(' ')} ${note} ${visitCopy[lang].address}, ${visitCopy[lang].city}`}
         role="img"
       />
-      <label htmlFor="message" className="flex items-center justify-between font-semibold">
-        {t.message}
-        <span className="text-sm tabular-nums">{note.length}/42</span>
-      </label>
-      <input
-        id="message"
-        type="text"
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        maxLength={42}
-        placeholder={t.placeholder}
-        autoComplete="off"
-      />
-      {error && <p role="alert">{t.error}</p>}
-      <button disabled={!images} onClick={download} className="button">
-        {t.save}
-        <Icon name="down" />
-      </button>
+      <div className="invitation-fields">
+        <label htmlFor="message" className="flex items-center justify-between font-semibold">
+          {t.message}
+          <span className="text-sm tabular-nums">{note.length}/42</span>
+        </label>
+        <input
+          id="message"
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          maxLength={42}
+          placeholder={t.placeholder}
+          autoComplete="off"
+        />
+        {error && <p role="alert">{t.error}</p>}
+        <button disabled={!images} onClick={download} className="button">
+          {t.save}
+          <Icon name="down" />
+        </button>
+      </div>
     </Dialog>
   )
 }

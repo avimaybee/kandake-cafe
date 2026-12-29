@@ -5,6 +5,22 @@ import { preview } from 'vite'
 // Check real interaction surfaces. Intentionally clipped decoration, the offstage
 // posters and the ink strokes around a few words do not need to fit the viewport.
 const screens = [
+  [280, 653],
+  [300, 610],
+  [320, 480],
+  [360, 740],
+  [393, 852],
+  [414, 896],
+  [480, 320],
+  [540, 360],
+  [568, 320],
+  [640, 320],
+  [740, 360],
+  [812, 375],
+  [852, 393],
+  [896, 414],
+  [932, 430],
+  [1024, 480],
   [320, 568],
   [360, 640],
   [375, 667],
@@ -86,7 +102,11 @@ async function responsive(browser, url) {
           collide('.contact-links', '.return')
           collide('.contact-links', '.footer-logo')
           collide('.footer-logo', '.return')
-          const tableEdge = innerWidth <= 640 && innerWidth < innerHeight ? 0.836 : 0.784
+          const tableEdge = matchMedia(
+            '(max-width:640px) and (orientation:portrait), (max-width:1080px) and (max-height:540px) and (min-aspect-ratio:1.1)',
+          ).matches
+            ? 0.836
+            : 0.784
           if (one('.hero-cta').bottom > one('.courtyard').height * tableEdge)
             errors.push('table obscures CTA')
           for (const selector of [

@@ -47,13 +47,13 @@ html:has(dialog[open]) {
   color: var(--color-ink);
   background: var(--color-cream);
   border: none;
-  border-radius: 24px;
+  border-radius: 17px;
 }
 .dialog::backdrop {
   background-color: rgb(18 16 60 / 0.61);
 }
 .dialog-inner {
-  padding: clamp(20px, 4vh, 40px) clamp(20px, 6vw, 42px);
+  padding: clamp(16px, 2.9vh, 29px) clamp(17px, 5vw, 32px);
 }
 .dialog-inner img {
   margin: 0 auto 1.1em;
@@ -98,12 +98,36 @@ html:has(dialog[open]) {
   display: inline-grid;
   place-items: center;
   border-radius: 100%;
-  width: 44px;
-  height: 44px;
+  width: 33px;
+  height: 33px;
+  position: relative;
   flex: none;
   transition:
     color 0.2s,
     background-color 0.2s;
+}
+.circle svg {
+  width: 17px;
+  height: 17px;
+}
+.close svg {
+  width: 15px;
+  height: 15px;
+}
+@media (pointer: coarse) {
+  .mobile-trigger,
+  .language-toggle {
+    position: relative;
+  }
+  .circle::before,
+  .mobile-trigger::before,
+  .language-toggle::before,
+  .hello::after,
+  .scroll-cue::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
 }
 .circle:hover {
   background-color: var(--color-ink);
@@ -111,13 +135,15 @@ html:has(dialog[open]) {
 }
 .close {
   position: absolute;
-  top: 15px;
-  right: 15px;
+  width: 29px;
+  height: 29px;
+  top: 13px;
+  right: 13px;
 }
 
 @media (max-height: 720px) {
   .phrase-card .dialog-inner {
-    padding: 16px 20px;
+    padding: 16px 18px;
   }
   .phrase-card img {
     width: 58px;

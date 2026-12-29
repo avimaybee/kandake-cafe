@@ -1,3 +1,4 @@
+import { useSwipe } from './useSwipe'
 import { useState } from 'react'
 import Dialog from './Dialog'
 import { products, mark } from './images'
@@ -12,6 +13,7 @@ function PhraseCard({ item, lang, onDismiss }: { item: Item; lang: Language; onD
   const [phrase, setPhrase] = useState(0)
   const t = counter[lang]
   const lines = phrases[item]
+  const swipe = useSwipe((direction) => setPhrase((phrase + direction + lines.length) % lines.length))
   const order = [lang, ...(Object.keys(languages) as Language[]).filter((code) => code !== lang)]
 
   return (
@@ -24,7 +26,7 @@ function PhraseCard({ item, lang, onDismiss }: { item: Item; lang: Language; onD
       <img src={products[item]} alt="" width="104" height="104" />
       <p className="eyebrow justify-center">{t.order}</p>
       <h3 id="phrase-title">{itemNames[item][lang]}</h3>
-      <div className="phrases" aria-live="polite" aria-atomic="true">
+      <div className="phrases" {...swipe} aria-live="polite" aria-atomic="true">
         {order.map((code) => (
           <div lang={code} key={code}>
             <p>{languages[code]}</p>

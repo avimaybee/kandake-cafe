@@ -12,6 +12,7 @@ import './community.css'
 import './events.css'
 import './reviews.css'
 import './visit.css'
+import './mobile.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

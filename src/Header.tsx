@@ -1,3 +1,4 @@
+import { useReturnNav } from './useReturnNav'
 import Wordmark from './Wordmark'
 import { useEffect, useRef, useState } from 'react'
 import { content, languages, type Language, type LanguageProps } from './content'
@@ -21,6 +22,7 @@ export default function Header({ lang, onLanguageChange }: LanguageProps) {
   const t = content[lang]
   const [panel, setPanel] = useState<'language' | 'navigation' | null>(null)
   const header = useRef<HTMLElement>(null)
+  useReturnNav(header)
   const languageButton = useRef<HTMLButtonElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
 

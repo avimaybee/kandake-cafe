@@ -10,10 +10,10 @@ An independent website concept for the social café in the courtyard of Teleki H
 - Follow the gingham cloth to a café receipt and open the story behind the name.
 - Browse the illustrated menu. Each item opens two ways to order in three languages.
 - Swipe the hanging posters or use their arrows. Turn the middle poster over to read about a past event.
-- Scroll through the guest reviews or choose any of the illustrated readers. The quote links lead to the sources.
+- Scroll through the guest reviews, swipe a quote, or choose an illustrated guest. The quote links lead to the sources.
 - In **Visit us**, choose **Invite a friend**. Add a personal note and save a 1600 × 1050 PNG made in the browser.
 
-The site uses native scrolling. Visitors who prefer reduced motion can use the same controls without the scroll choreography. To link to a particular language, use `?lang=ro` or `?lang=hu` before a section link such as `#menu`.
+On a phone, scroll up to bring back the navigation. Swipe a phrase card to switch between the two phrases. The site uses native scrolling. Visitors who prefer reduced motion can use the same controls without the scroll choreography. To link to a particular language, use `?lang=ro` or `?lang=hu` before a section link such as `#menu`.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ npm run dev
 | `npm run preview` | Preview the production build locally |
 | `npm run demo` | Generate the self-contained `demo/Kandake-Cafe.html` for offline viewing |
 | `npm test` | Build, exercise the three languages in Chrome, and run accessibility checks |
-| `npm run test:journey` | Check scroll effects, touch gestures, keyboard focus, reduced motion, and 30 viewport sizes per language |
+| `npm run test:journey` | Check scroll effects, touch gestures, keyboard focus, reduced motion, and 46 viewport sizes per language |
 | `npm run test:demo` | Rebuild and test the portable HTML with networking disabled |
 | `npm run format` | Format the frontend and tests |
 

@@ -3,7 +3,7 @@
   align-items: center;
   gap: 0.58em;
   font-size: clamp(1rem, 1.2vw, 1.4rem);
-  min-height: 44px;
+  min-height: 33px;
   font-weight: 670;
   letter-spacing: -0.015em;
 }
@@ -21,10 +21,10 @@
   transform: translate(2px, -3px);
 }
 .invitation {
-  width: min(590px, 100% - 30px);
+  width: min(546px, 100% - 28px);
 }
 .invitation .dialog-inner {
-  padding: clamp(21px, 5vw, 32px);
+  padding: clamp(16px, 4.45vw, 26px);
 }
 .invitation h3 {
   font: 700 clamp(1.6rem, 5vw, 2.1rem)/1 var(--font-display);
@@ -35,7 +35,7 @@
 .invitation canvas {
   width: 100%;
   height: auto;
-  margin: 1.6rem auto 1.1rem;
+  margin: 1.1rem auto 0.9rem;
   border: 1px solid #201e562c;
   box-shadow: 1px 2px 9px #201e5615;
 }
@@ -44,9 +44,9 @@
   background-color: #fffdf4;
   font-size: 1rem;
   border: 1px solid #201e5699;
-  padding: 0.75rem 1rem;
+  padding: 0.55rem 0.74rem;
   border-radius: 8px;
-  margin: 0.55rem 0 1.1rem;
+  margin: 0.36rem 0 0.78rem;
 }
 .invitation input::placeholder {
   color: #666078;
@@ -54,6 +54,8 @@
 .invitation .button {
   display: flex;
   width: 100%;
+  font-size: 15px;
+  min-height: 38px;
 }
 .invitation .button:disabled {
   opacity: 0.55;

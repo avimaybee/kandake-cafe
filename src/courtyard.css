@@ -232,7 +232,7 @@
   transform: translate(-50%, calc(-50% + var(--leave) * 16%));
 }
 .location-label {
-  min-height: 44px;
+  min-height: 34px;
   width: max-content;
   font-size: clamp(0.73rem, 0.9vw, 1.05rem);
   text-transform: uppercase;
@@ -283,9 +283,9 @@
 }
 .hero-cta {
   margin-top: clamp(18px, 1.65vw, 30px);
-  min-height: clamp(54px, 4.14vw, 74px);
-  font-size: clamp(1rem, 1.21vw, 1.4rem);
-  gap: 1.2em;
+  min-height: clamp(40px, 3.16vw, 57px);
+  font-size: clamp(15px, 1.13vw, 20px);
+  gap: 0.87em;
 }
 .guests {
   position: absolute;
@@ -330,7 +330,7 @@
   pointer-events: auto;
   background: var(--color-cream);
   color: #c12b19;
-  min-height: 44px;
+  min-height: 34px;
   min-width: 53px;
   width: 32%;
   display: grid;
@@ -440,7 +440,7 @@
   transform: translateX(-50%);
   display: grid;
   place-items: center;
-  width: clamp(54px, 5.1vw, 82px);
+  width: clamp(40px, 4.24vw, 72px);
   aspect-ratio: 1;
   border-radius: 46% 54% 48% 52% / 54% 50% 50% 46%;
   background: var(--color-butter);
@@ -481,7 +481,7 @@
     font-size: 18px;
   }
   .hero-cta {
-    min-height: 49px;
+    min-height: 41px;
   }
   :root {
     --bar: 80px;
@@ -609,7 +609,7 @@
     font-size: clamp(10px, 2.7vw, 14px);
     gap: 0.85em;
     letter-spacing: 0.13em;
-    min-height: 44px;
+    min-height: 34px;
   }
   .location-label svg {
     width: 1.55em;
@@ -629,11 +629,11 @@
     line-height: 1.33;
   }
   .hero-cta {
-    min-height: 48px;
+    min-height: 38px;
     gap: 0.7em;
-    padding-inline: 1.35em;
-    font-size: clamp(15px, 3.9vw, 18px);
-    margin-top: 5vw;
+    padding-inline: 1.2em;
+    font-size: clamp(14px, 3.76vw, 17px);
+    margin-top: clamp(13px, 4vw, 18px);
   }
   .guests {
     bottom: min(10%, 17.5vw);
@@ -705,7 +705,7 @@
   }
   .scroll-cue {
     bottom: 2.2%;
-    width: 46px;
+    width: 38px;
   }
 }
 @media (max-width: 394px) and (max-height: 715px) and (orientation: portrait) {
@@ -768,7 +768,7 @@
   }
   .hero-cta {
     font-size: 15px;
-    min-height: 45px;
+    min-height: 38px;
     margin-top: 16px;
   }
   .location-label {

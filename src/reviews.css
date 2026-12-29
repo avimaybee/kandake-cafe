@@ -53,10 +53,10 @@
   height: 100%;
 }
 .talk-layout .circle {
-  width: clamp(55px, 4.5vw, 82px);
+  width: clamp(36px, 3.05vw, 49px);
   height: auto;
   aspect-ratio: 1;
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-ink);
   z-index: 1;
 }
 .speech {
@@ -155,7 +155,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.34em;
-  min-height: 44px;
+  min-height: 32px;
   text-decoration: underline;
   text-underline-offset: 0.24em;
   font-weight: 570;
@@ -225,7 +225,7 @@
     width: 95%;
   }
   .talk-layout .circle {
-    width: 46px;
+    width: 34px;
   }
   .review-prev {
     grid-area: 2/1;

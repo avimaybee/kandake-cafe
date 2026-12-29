@@ -1,3 +1,4 @@
+import { useSwipe } from './useSwipe'
 import { useEffect, useRef, useState } from 'react'
 import { Icon, Flower } from './Art'
 import { reviews, reviewLabels } from './guestbook'
@@ -99,6 +100,7 @@ export default function Reviews({ lang }: { lang: Language }) {
   const { current, section, stage, show } = useTable()
   const t = reviewLabels[lang]
   const review = reviews[current]
+  const swipe = useSwipe((direction) => show(current + direction))
   return (
     <section
       id="reviews"
@@ -112,7 +114,7 @@ export default function Reviews({ lang }: { lang: Language }) {
       }}
     >
       <TornPaper />
-      <div className="reviews-stage" ref={stage} data-voice={current}>
+      <div className="reviews-stage" ref={stage} data-voice={current} {...swipe}>
         <h2 id="reviews-title" className="flex items-center justify-center">
           <Flower />
           {t.title}

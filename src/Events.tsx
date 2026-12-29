@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type PointerEvent, type CSSProperties } from 'react'
+import { useSwipe } from './useSwipe'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { café, type Language } from './content'
 import { Flower, Icon } from './Art'
 import { mark, posters } from './images'
@@ -54,8 +55,7 @@ export default function Events({ lang }: { lang: Language }) {
   const labels = directions[lang]
   const [current, setCurrent] = useState(0)
   const [turned, setTurned] = useState(false)
-  const press = useRef<{ x: number; y: number } | null>(null)
-  const swipe = useRef(false)
+  const swipe = useSwipe((direction) => go(current + direction))
   const event = events[current]
   const rail = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -67,20 +67,6 @@ export default function Events({ lang }: { lang: Language }) {
   function go(index: number) {
     setTurned(false)
     setCurrent((index + events.length) % events.length)
-  }
-  function begin(e: PointerEvent<HTMLDivElement>) {
-    swipe.current = false
-    press.current = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY } : null
-  }
-  function end(e: PointerEvent<HTMLDivElement>) {
-    if (!press.current) return
-    const dx = e.clientX - press.current.x
-    const dy = e.clientY - press.current.y
-    if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.4)) {
-      swipe.current = true
-      go(current + (dx < 0 ? 1 : -1))
-    }
-    press.current = null
   }
   return (
     <section
@@ -146,14 +132,7 @@ export default function Events({ lang }: { lang: Language }) {
           {labels[0]}
         </p>
       </div>
-      <div
-        ref={rail}
-        className="posters"
-        onPointerDown={begin}
-        onPointerUp={end}
-        onPointerCancel={() => (press.current = null)}
-        data-scene
-      >
+      <div ref={rail} className="posters" {...swipe} data-scene>
         <svg className="wire" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">
           <path
             d="M0 0 Q500 200 1000 0"
@@ -175,8 +154,7 @@ export default function Events({ lang }: { lang: Language }) {
                 data-flipped={flipped}
                 aria-expanded={flipped}
                 tabIndex={active ? 0 : -1}
-                onClick={(e) => {
-                  if (swipe.current && e.detail) return
+                onClick={() => {
                   if (!active) {
                     go(i)
                     return

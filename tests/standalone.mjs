@@ -53,7 +53,7 @@ try {
   assert.equal(png.toString('ascii', 1, 4), 'PNG')
   assert.ok(png.length > 50000)
   await page.locator('.invitation .close').click()
-  await page.setViewportSize({ width: 640, height: 320 })
+  await page.setViewportSize({ width: 480, height: 245 })
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await page.locator('.mobile-trigger').click()
   const nav = page.locator('.mobile-links')
