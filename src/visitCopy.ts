@@ -8,6 +8,7 @@ export const visitCopy = {
     city: café.city,
     hint: 'Look for the yellow house behind the Bernády statue. Walk through the archway and you’ll find us in the courtyard.',
     maps: 'Directions & hours',
+    shortMap: 'Directions',
     invite: 'Invite a friend',
     alt: 'Illustration of the yellow Teleki House with its central archway and the statue on the square.',
     invitation: {
@@ -26,6 +27,7 @@ export const visitCopy = {
     city: café.city,
     hint: 'Caută casa galbenă din spatele statuii lui Bernády. Treci pe sub boltă și ne găsești în curtea interioară.',
     maps: 'Traseu și program',
+    shortMap: 'Traseu',
     invite: 'Invită un prieten',
     alt: 'Casa Teleki, cu fațada galbenă, intrarea boltită și statuia din piață.',
     invitation: {
@@ -44,6 +46,7 @@ export const visitCopy = {
     city: 'Marosvásárhely',
     hint: 'Keresd a sárga házat a Bernády-szobor mögött. Lépj be a boltíves kapun, és megtalálsz minket a belső udvarban.',
     maps: 'Útvonal és nyitvatartás',
+    shortMap: 'Útvonal',
     invite: 'Hívj meg valakit',
     alt: 'A sárga Teleki-ház a boltíves bejárattal és a téren álló szoborral.',
     invitation: {

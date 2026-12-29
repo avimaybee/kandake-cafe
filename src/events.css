@@ -380,7 +380,7 @@
 }
 .poster-controls {
   position: relative;
-  margin: clamp(24px, 2.4vw, 40px) auto 0;
+  margin: clamp(17px, 1.75vw, 30px) auto 0;
   width: max-content;
   color: var(--color-cream);
 }
@@ -390,7 +390,8 @@
 .poster-controls > span {
   color: var(--color-ink);
   background-color: var(--color-cream);
-  padding: 0.18em 0.7em;
+  padding: 0.16em 0.67em;
+  font-size: 0.88rem;
   border-radius: 99px;
   font-weight: 730;
 }
@@ -399,8 +400,8 @@
   color: var(--color-ink);
 }
 .calendar {
-  margin-top: 1rem;
-  padding: 0.8em 1.35em;
+  margin-top: 0.75rem;
+  padding: 0.61em 1.14em;
   border-radius: 3em;
   color: var(--color-ink);
   background: var(--color-cream);
@@ -435,7 +436,7 @@
     --poster: clamp(250px, 65vw, 327px);
     --sag: 54px;
     --cable: 36px;
-    padding-bottom: 140px;
+    padding-bottom: 119px;
   }
   .event-heading .section-heading {
     font-size: clamp(36px, 10.7vw, 71px);
@@ -473,7 +474,7 @@
     width: clamp(21px, 5.9vw, 30px);
   }
   .posters {
-    margin-top: 19px;
+    margin-top: 14px;
   }
   .at-next {
     left: calc(50% + var(--poster) * 1.15);
@@ -491,9 +492,9 @@
     font-size: 5.4cqw;
   }
   .calendar {
-    font-size: 15px;
-    max-width: 88%;
-    margin-top: 0.85rem;
+    font-size: 14px;
+    max-width: 89%;
+    margin-top: 0.7rem;
   }
 }
 @media (max-width: 489px) {

@@ -187,7 +187,10 @@
 }
 .visit-actions .button {
   font-size: clamp(16px, 1.46cqw, 22px);
-  padding: 0.92em 1.3em;
+  padding: 0.66em 1.13em;
+}
+.short-map {
+  display: none;
 }
 .visit-actions .ink-link {
   font-size: clamp(16px, 1.45cqw, 21px);
@@ -253,7 +256,7 @@
 .contact-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 34px;
   white-space: nowrap;
 }
 .contact-links a:hover {
@@ -261,7 +264,7 @@
   text-underline-offset: 0.35em;
 }
 .return {
-  width: clamp(50px, 4.6vw, 76px);
+  width: clamp(36px, 3.25vw, 54px);
   height: auto;
   aspect-ratio: 1;
   background-color: var(--color-butter);
@@ -353,13 +356,13 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 26px 6cqw 34px;
+    padding: 21px 6cqw 25px;
   }
   .visit-image {
     order: 2;
     border: 0;
     padding: 0;
-    margin: 24px 0 0;
+    margin: 18px 0 0;
   }
   .visit-copy {
     order: 1;
@@ -384,13 +387,27 @@
     margin-top: 0.55em;
   }
   .visit-actions {
-    margin-top: 1.3em;
+    margin-top: 1.05em;
+    gap: 7px clamp(11px, 4vw, 21px);
+  }
+  .visit-actions .button,
+  .visit-actions .ink-link {
+    font-size: clamp(14px, 3.77vw, 17px);
+    gap: 0.5em;
   }
   .visit-actions .button {
-    width: 100%;
+    min-height: 36px;
+    padding: 0.57em 1em;
   }
-  .visit-actions .ink-link {
-    margin: auto;
+  .visit-actions svg {
+    width: 16px;
+    height: 16px;
+  }
+  .short-map {
+    display: inline;
+  }
+  .full-map {
+    display: none;
   }
   .post-tape {
     width: 30%;
@@ -407,8 +424,8 @@
     font-size: 20px;
   }
   .last-cup {
-    height: 403px;
-    margin-top: 54px;
+    height: 339px;
+    margin-top: 45px;
   }
   .glaze {
     height: 103%;
@@ -426,13 +443,13 @@
     gap: 8px;
   }
   .footer-logo {
-    width: 195px;
-    padding-bottom: 42px;
+    width: 175px;
+    padding-bottom: 37px;
   }
   .return {
     top: 5px;
     right: -1vw;
-    width: 44px;
+    width: 34px;
   }
   .steam {
     height: 28%;

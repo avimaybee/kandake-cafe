@@ -172,8 +172,15 @@ export default function Visit({ lang }: { lang: Language }) {
               </address>
               <p>{t.hint}</p>
               <div className="visit-actions flex items-center flex-wrap">
-                <a className="button" href={café.maps} target="_blank" rel="noopener noreferrer">
-                  {t.maps}
+                <a
+                  className="button"
+                  href={café.maps}
+                  aria-label={t.maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="full-map">{t.maps}</span>
+                  <span className="short-map">{t.shortMap}</span>
                   <Icon name="out" />
                 </a>
                 <button className="ink-link" aria-haspopup="dialog" onClick={() => setOpen(true)}>

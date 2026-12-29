@@ -25,7 +25,7 @@
 .menu {
   --book-width: min(82vw, 1320px);
   --pages: url('./artwork/book.webp');
-  padding: clamp(58px, 5.5vw, 112px) 0 clamp(105px, 10vw, 190px);
+  padding: clamp(40px, 4.5vw, 86px) 0 clamp(74px, 7.6vw, 152px);
   background: var(--color-ink);
   isolation: isolate;
   container-type: inline-size;
@@ -59,7 +59,7 @@
 .menu-book {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: max(59cqw, 640px);
+  min-height: max(58cqw, 595px);
   transform-style: preserve-3d;
   transform: translateY(calc(3% * (1 - var(--arrive))));
 }
@@ -117,7 +117,7 @@
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-rows: repeat(8, minmax(44px, 1fr));
+  grid-template-rows: repeat(8, minmax(36px, 1fr));
   margin-block: 1.5cqw;
 }
 .product {
@@ -277,11 +277,78 @@
     width: 27vw;
   }
 }
-@media (max-width: 800px) {
+@media (min-width: 620px) and (max-width: 1060px) {
+  .menu-book {
+    min-height: max(65cqw, 494px);
+  }
+  .leaf {
+    padding-block: 4.65cqw;
+  }
+  .menu-heading {
+    font-size: 6.65cqw;
+  }
+  .menu-heading:lang(hu) {
+    font-size: 5.96cqw;
+  }
+  .menu-guide {
+    font-size: clamp(14px, 1.95cqw, 16px);
+    margin-top: 0.7em;
+  }
+  .product {
+    font-size: clamp(15px, 2.25cqw, 19px);
+    gap: 0.38em;
+  }
+  .product .item-no {
+    display: none;
+  }
+  .counter-note {
+    font-size: clamp(12.5px, 1.76cqw, 14px);
+  }
+  .book-byline {
+    font-size: clamp(10px, 1.4cqw, 13px);
+    letter-spacing: 0.09em;
+  }
+  .sample {
+    min-height: 73px;
+  }
+  .sample span {
+    font-size: clamp(18px, 3cqw, 26px);
+  }
+  .menu-sprig {
+    width: 23vw;
+    right: -12.7%;
+  }
+}
+@media (min-width: 620px) and (max-height: 540px) {
+  .menu {
+    padding: 28px 0 54px;
+    --book-width: min(88vw, 775px);
+  }
+  .menu-book {
+    min-height: max(54cqw, 410px);
+  }
+  .leaf {
+    padding-block: 3.65cqw;
+  }
+  .product {
+    font-size: clamp(15px, 2.12cqw, 17px);
+  }
+  .menu-heading {
+    font-size: 5.5cqw;
+  }
+  .menu-guide {
+    font-size: 14px;
+    line-height: 1.16;
+  }
+  .products {
+    grid-template-rows: repeat(8, minmax(29px, 1fr));
+  }
+}
+@media (max-width: 619px), (max-width: 729px) and (min-height: 541px) {
   .menu {
     --book-width: min(91vw, 495px);
-    padding-top: 44px;
-    padding-bottom: 94px;
+    padding-top: 33px;
+    padding-bottom: 74px;
   }
   .book-stand {
     perspective: 1000px;
@@ -291,7 +358,7 @@
     min-height: 0;
   }
   .printed {
-    padding: 43px 9.4cqw 47px;
+    padding: 35px 9.4cqw 39px;
     /* The outside edge of the facing page completes the book on a phone. */
     position: relative;
     background-image: none;
@@ -321,20 +388,24 @@
   .menu-heading:lang(hu) {
     font-size: 12.5cqw;
   }
+  .menu-guide {
+    margin-top: 0.64em;
+    font-size: clamp(15px, 4.38cqw, 17px);
+  }
   .products {
-    gap: 3px;
-    margin-block: 17px;
+    gap: 2px;
+    margin-block: 13px 11px;
   }
   .product {
-    font-size: clamp(18px, 5.47cqw, 26px);
-    min-height: clamp(49px, 14.3cqw, 72px);
+    font-size: clamp(17px, 5.14cqw, 23px);
+    min-height: clamp(38px, 11.95cqw, 56px);
   }
   .product img {
     display: block;
     flex: none;
     object-fit: contain;
-    width: clamp(40px, 12cqw, 65px);
-    height: clamp(40px, 12cqw, 65px);
+    width: clamp(32px, 10.44cqw, 50px);
+    height: clamp(32px, 10.44cqw, 50px);
   }
   .item-no {
     display: none;
@@ -352,7 +423,7 @@
     bottom: 2%;
     z-index: 2;
     left: -6%;
-    width: 33vw;
+    width: min(29vw, 155px);
     pointer-events: none;
   }
 }

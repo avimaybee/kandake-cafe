@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   padding: clamp(32px, 4vh, 51px) 5%;
-  min-height: 98%;
+  min-height: 91%;
   background: var(--color-cream);
   border-radius: 44% 56% 50% 50% / 58% 51% 49% 42%;
 }
@@ -221,7 +221,7 @@
   .talk-layout {
     grid-template-columns: 1fr auto 1fr;
     grid-template-rows: 1fr auto;
-    gap: 14px 20px;
+    gap: 10px 15px;
     width: 95%;
   }
   .talk-layout .circle {
@@ -237,19 +237,19 @@
   }
   .review-dots {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     grid-area: 2/2;
   }
   .review-dots span {
     background: #221e6242;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 99px;
     transition: width 0.3s;
   }
   .review-dots span[data-lit='true'] {
     background: var(--color-ink);
-    width: 23px;
+    width: 19px;
   }
   .speech {
     width: 96%;
@@ -287,18 +287,18 @@
 }
 @media (max-width: 600px) {
   .reviews {
-    --voice-height: clamp(660px, 92svh, 816px);
-    --travel: 66svh;
+    --voice-height: clamp(550px, 86svh, 752px);
+    --travel: 57svh;
   }
   .reviews-stage {
-    padding-top: clamp(27px, 5svh, 42px);
-    grid-template-rows: auto 1fr min(47vw, 212px);
-    gap: 16px;
+    padding-top: clamp(23px, 4svh, 35px);
+    grid-template-rows: auto 1fr min(47vw, 202px);
+    gap: 10px;
   }
   .speech {
     width: 96%;
-    min-height: min(89%, 101vw);
-    padding: 40px 7%;
+    min-height: min(79%, 90vw);
+    padding: 37px 7%;
     border-radius: 46% 54% 47% 50% / 34% 44% 36% 38%;
   }
   .speech blockquote {
@@ -307,8 +307,8 @@
     letter-spacing: -0.026em;
   }
   .speech figcaption {
-    margin-top: 20px;
-    font-size: 15px;
+    margin-top: 14px;
+    font-size: 14px;
   }
   .speech-tail {
     height: 15%;

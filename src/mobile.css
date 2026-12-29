@@ -92,7 +92,7 @@
 
 @media (max-width: 640px) and (orientation: portrait) {
   .courtyard {
-    height: max(calc(730px + var(--safe-t)), min(100svh, 970px), calc(440px + 79vw + var(--safe-t)));
+    height: max(calc(695px + var(--safe-t)), min(93svh, 913px), calc(420px + 77vw + var(--safe-t)));
   }
   .weather,
   .hero-copy,
@@ -187,7 +187,7 @@
   }
   .visit-actions .button {
     font-size: 15px;
-    padding-inline: 0.8em;
+    padding-inline: 0.68em;
   }
   .visit-image p {
     font-size: 16px;

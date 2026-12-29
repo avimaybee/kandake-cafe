@@ -127,8 +127,8 @@
 .story-copy summary {
   cursor: pointer;
   list-style: none;
-  min-height: 52px;
-  padding-block: 0.75em;
+  min-height: 39px;
+  padding-block: 0.57em;
   line-height: 1.24;
   font-weight: 730;
 }
@@ -189,7 +189,7 @@
 }
 @media (max-width: 720px) {
   .story {
-    padding-block: clamp(80px, 23vw, 145px) 55px;
+    padding-block: clamp(74px, 20vw, 125px) 41px;
   }
   .place-setting {
     grid-template-columns: 1fr;
@@ -215,7 +215,7 @@
     transform: translateY(calc((1 - var(--arrive)) * 6%));
   }
   .story-copy {
-    padding: max(14vw, 58px) clamp(23px, 6.5vw, 42px) 35px;
+    padding: max(11vw, 41px) clamp(23px, 6.5vw, 42px) 26px;
   }
   .story-copy h2 {
     font-size: clamp(42px, 11.4vw, 68px);
@@ -225,7 +225,7 @@
     line-height: 1.5;
   }
   .stub-end {
-    margin-top: 1em;
+    margin-top: 0.78em;
   }
   .stub-header {
     padding-bottom: 0.8em;
