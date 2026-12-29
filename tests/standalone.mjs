@@ -65,12 +65,16 @@ try {
   await page.locator('.product-coffee').click()
   const card = page.locator('dialog[open]')
   assert.equal(await card.evaluate((el) => getComputedStyle(el).scrollbarWidth), 'none')
-  await page.setViewportSize({width:600,height:242})
-  assert.ok(await card.evaluate(el=>el.scrollHeight>el.clientHeight))
+  await page.setViewportSize({ width: 600, height: 242 })
+  assert.ok(await card.evaluate((el) => el.scrollHeight > el.clientHeight))
   await card.hover()
   await page.mouse.wheel(0, 470)
   await page.waitForFunction(() => document.querySelector('dialog[open]').scrollTop > 0)
   await page.keyboard.press('Escape')
+  await page.goto(url + '?lang=ro#menu')
+  await page.locator('html[lang="ro"] #menu').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  assert.ok(Math.abs((await page.locator('#menu').boundingBox()).y) < 1)
   assert.deepEqual(issues, [])
   console.log(
     'Standalone demo passed with networking disabled, including all pictures and postcard export.',

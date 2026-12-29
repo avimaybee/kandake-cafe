@@ -129,6 +129,24 @@ async function responsive(browser, url) {
         if (issues.length) failures.push({ lang, width, height, issues })
       }
     }
+    for (const [lang, target, width, height] of [
+      ['en', 'events', 1440, 900],
+      ['ro', 'menu', 390, 844],
+      ['hu', 'visit', 768, 1024],
+      ['en', 'reviews', 1366, 768],
+      ['hu', 'story', 360, 640],
+    ]) {
+      await page.goto('about:blank')
+      await page.setViewportSize({ width, height })
+      await load(page, url + '?lang=' + lang + '#' + target)
+      // A short footer can be fully in view before its top reaches the viewport edge.
+      const { offset, remaining } = await page.locator('#' + target).evaluate((el) => ({
+        offset: el.getBoundingClientRect().top,
+        remaining: document.documentElement.scrollHeight - innerHeight - scrollY,
+      }))
+      const atEnd = offset >= 0 && Math.abs(remaining) < 1
+      if (Math.abs(offset) > 1 && !atEnd) failures.push({ lang, width, height, target, offset })
+    }
     assert.deepEqual(failures, [])
     console.log(
       'Responsive controls and poster text passed across ' + screens.length + ' sizes in each language.',

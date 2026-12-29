@@ -8,6 +8,26 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n))
  */
 export function useJourney() {
   useLayoutEffect(() => {
+    // A fresh URL can include a fragment before React has mounted its target.
+    // Leave history traversal to the browser and respect any early user scroll.
+    const hash = location.hash
+    const anchor = document.getElementById(hash.slice(1))
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (!anchor || hash === '#top' || nav?.type === 'back_forward') return
+
+    let cancelled = false
+    const align = () => anchor.scrollIntoView({ block: 'start', behavior: 'instant' })
+    align()
+    const initial = window.scrollY
+    document.fonts.ready.then(() => {
+      if (!cancelled && location.hash === hash && Math.abs(window.scrollY - initial) < 2) align()
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useLayoutEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'))
